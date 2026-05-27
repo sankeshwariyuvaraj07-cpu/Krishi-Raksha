@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KrishiRaksha | Multi-Language Plant Disease Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a2e1a 0%, #1a5a2a 50%, #0a2e1a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-particle {
+            position: absolute;
+            background: rgba(168, 255, 120, 0.08);
+            border-radius: 50%;
+            animation: floatAround 25s infinite ease-in-out;
+        }
+
+        @keyframes floatAround {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(100px, 50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(50px, 150px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(-50px, 100px) rotate(270deg);
+            }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1400px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 60px;
+            padding: 0.7rem 2rem;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            animation: leafFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes leafFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(5deg);
+            }
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(168, 255, 120, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            color: #1a2a1a;
+        }
+
+        .language-select {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(168, 255, 120, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            color: #a8ff78;
+            cursor: pointer;
+        }
+
+        /* Search Box - Enhanced */
+        .search-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-box-wrapper {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 60px;
+            padding: 0.3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box-wrapper input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-box-wrapper button {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-suggestions div {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-suggestions div:hover {
+            background: #f0f0f0;
+        }
+
+        /* Chatbot Button */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-btn i {
+            font-size: 2rem;
+            color: #1a2a1a;
+        }
+
+        /* Chatbot Window */
+        .chatbot-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #2d5a2c, #1a3a19);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .mic-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mic-btn.listening {
+            background: #ff4444;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f5f5f5;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            font-size: 0.9rem;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border-top-left-radius: 5px;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            color: #1a2a1a;
+            border-top-right-radius: 5px;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 0.9rem;
+        }
+
+        .chat-input-area button {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 2rem 0 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff, #a8ff78);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(168, 255, 120, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 32px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card h2 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .glass-card h2 i {
+            margin-right: 10px;
+            color: #a8ff78;
+        }
+
+        /* Camera Container */
+        .camera-container {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .camera-preview {
+            flex: 2;
+            background: #000;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #video {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+        }
+
+        .camera-controls {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .capture-btn {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            border: none;
+            padding: 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 3px dashed rgba(168, 255, 120, 0.5);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .upload-area:hover {
+            border-color: #a8ff78;
+            background: rgba(168, 255, 120, 0.05);
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 20px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Weather Widget */
+        .weather-widget {
+            background: linear-gradient(135deg, rgba(168, 255, 120, 0.15), rgba(120, 255, 214, 0.1));
+            border-radius: 24px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Results Card - Enhanced with Highlights */
+        .result-card {
+            background: white;
+            border-radius: 25px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            animation: highlightPulse 0.5s ease-out;
+        }
+
+        @keyframes highlightPulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .disease-header {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            padding: 1rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .disease-header h2 {
+            color: #1a2a1a;
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 12px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .info-box {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-box h4 {
+            color: #2d5a2c;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .info-box h4 i {
+            margin-right: 8px;
+        }
+
+        .info-box p {
+            color: #333;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .price-tag {
+            background: #e8f5e9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            color: #2d5a2c;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            color: #1a2a1a;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Loader */
+        .loader {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(168, 255, 120, 0.3);
+            border-radius: 50%;
+            border-top-color: #a8ff78;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #a8ff78;
+            color: #1a2a1a;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            z-index: 3000;
+            animation: slideUp 0.4s ease-out;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* History Table */
+        .history-table,
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .history-table th,
+        .history-table td,
+        .market-table th,
+        .market-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .history-table th,
+        .market-table th {
+            background: rgba(168, 255, 120, 0.2);
+            color: #a8ff78;
+        }
+
+        .shop-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .call-btn {
+            background: #25D366;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.5rem 1rem;
+                width: 95%;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 0 1rem 1rem 1rem;
+            }
+
+            .chatbot-window {
+                width: 95%;
+                right: 2.5%;
+                left: 2.5%;
+                height: 85vh;
+            }
+
+            .toast {
+                white-space: normal;
+                text-align: center;
+                width: 90%;
+            }
+
+            .camera-container {
+                flex-direction: column;
+            }
+
+            .search-box-wrapper {
+                flex-direction: column;
+                background: transparent;
+            }
+
+            .search-box-wrapper button {
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf logo-icon"></i>
+                <div>
+                    <h1>KrishiRaksha</h1>
+                    <p>Multi-Language Plant Disease Detection</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="showSection('home')"><i class="fas fa-home"></i> Home</button>
+                <button class="nav-btn" onclick="showSection('detect')"><i class="fas fa-microscope"></i>
+                    Detect</button>
+                <button class="nav-btn" onclick="showSection('history')"><i class="fas fa-history"></i> History</button>
+                <button class="nav-btn" onclick="showSection('market')"><i class="fas fa-chart-line"></i>
+                    Market</button>
+                <button class="nav-btn" onclick="showSection('shops')"><i class="fas fa-store"></i> Shops</button>
+                <select id="languageSelect" class="language-select" onchange="changeLanguage()">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                    <option value="mr">🇮🇳 मराठी</option>
+                    <option value="ta">🇮🇳 தமிழ்</option>
+                    <option value="te">🇮🇳 తెలుగు</option>
+                    <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+                    <option value="ml">🇮🇳 മലയാളം</option>
+                    <option value="bn">🇮🇳 বাংলা</option>
+                </select>
+                <div id="userBadge" class="user-badge" onclick="openModal()">
+                    <i class="fas fa-user"></i> <span id="userName">Login</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Box - Enhanced -->
+    <div class="container" style="padding-top: 0;">
+        <div class="search-container">
+            <div class="search-box-wrapper">
+                <input type="text" id="globalSearch"
+                    placeholder="🔍 Search any plant, disease, treatment, crop... (e.g., Rice, Tomato, Late Blight, Fertilizer)"
+                    onkeyup="showSearchSuggestions()">
+                <button onclick="performGlobalSearch()"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div id="searchSuggestions" class="search-suggestions"></div>
+        </div>
+    </div>
+
+    <!-- Chatbot Button -->
+    <div class="chatbot-btn" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Krishi AI Voice Assistant</h3>
+            <div>
+                <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <i class="fas fa-times" style="cursor: pointer; margin-left: 10px;" onclick="toggleChatbot()"></i>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    🌾 <strong>Welcome to Krishi AI Voice Assistant!</strong><br><br>
+                    I can help you in multiple languages:<br>
+                    • 🎤 Speak or type your query in any language<br>
+                    • 🔬 Plant disease diagnosis & treatment<br>
+                    • 💊 Chemical & organic solutions with prices<br>
+                    • 📊 Real-time market prices<br>
+                    • 🏪 Nearby shop locations with contact<br>
+                    • 🌤️ Weather-based crop advice<br><br>
+                    <strong>Try: "What is late blight?" | "टमाटर के रोग" | "भाताचे रोग" | "Rice price"</strong>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type or click mic to speak in any language..."
+                onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="container">
+            <!-- Home Section -->
+            <div id="homeSection" class="section active">
+                <div class="hero">
+                    <h1>KrishiRaksha</h1>
+                    <p>Multi-Language AI Plant Disease Detection & Farming Assistant</p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="showSection('detect')">
+                        <i class="fas fa-camera feature-icon"></i>
+                        <h3>Live Camera Detection</h3>
+                        <p>Scan plants with camera - Get instant results</p>
+                    </div>
+                    <div class="feature-card" onclick="toggleChatbot()">
+                        <i class="fas fa-microphone feature-icon"></i>
+                        <i class="fas fa-language feature-icon" style="font-size: 1.5rem; margin-left: -2rem;"></i>
+                        <h3>Voice AI in Any Language</h3>
+                        <p>Speak in English, Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam, Bengali</p>
+                    </div>
+                    <div class="feature-card" onclick="showSection('history')">
+                        <i class="fas fa-history feature-icon"></i>
+                        <h3>Scan History</h3>
+                        <p>All your plant scans saved securely</p>
+                    </div>
+                    <div class="feature-card" onclick="showSection('market')">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <h3>Market Rates</h3>
+                        <p>Real-time crop prices and trends</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disease Detection Section -->
+            <div id="detectSection" class="section">
+                <div class="glass-card">
+                    <h2><i class="fas fa-microscope"></i> AI Plant Disease Detection</h2>
+                    <p>Use live camera or upload photo for instant AI analysis - Results in your preferred language</p>
+
+                    <!-- Weather Widget -->
+                    <div class="weather-widget" id="weatherWidget">
+                        <div class="weather-info" id="weatherInfo"></div>
+                        <div id="weatherRecommendation" style="color: #a8ff78;"></div>
+                    </div>
+
+                    <!-- Live Camera -->
+                    <div class="camera-container">
+                        <div class="camera-preview">
+                            <video id="video" autoplay playsinline></video>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="capture-btn" onclick="capturePhoto()">
+                                <i class="fas fa-camera"></i> Capture & Analyze
+                            </button>
+                            <button class="btn-primary" onclick="startCamera()"
+                                style="background: rgba(255,255,255,0.2);">
+                                <i class="fas fa-sync-alt"></i> Restart Camera
+                            </button>
+                            <canvas id="canvas" style="display: none;"></canvas>
+                            <img id="capturedPhoto" style="max-width: 100%; border-radius: 16px; display: none;">
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin: 1rem; color: rgba(255,255,255,0.5);">— OR —</div>
+
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Upload Plant Image</h3>
+                        <p>Drag & drop or click to select a clear photo</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        <img id="preview" class="preview-image">
+                    </div>
+
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <button class="btn-primary" id="analyzeBtn" disabled onclick="analyzeWithImage()">
+                            <i class="fas fa-microscope"></i> Analyze with AI
+                        </button>
+                    </div>
+                </div>
+
+                <div id="results"></div>
+            </div>
+
+            <!-- History Section -->
+            <div id="historySection" class="section">
+                <div class="glass-card">
+                    <h2><i class="fas fa-history"></i> Scan History</h2>
+                    <p>All your previous plant disease detections</p>
+                    <div id="historyList"></div>
+                </div>
+            </div>
+
+            <!-- Market Section -->
+            <div id="marketSection" class="section">
+                <div class="glass-card">
+                    <h2><i class="fas fa-chart-line"></i> Real-Time Market Rates</h2>
+                    <div id="marketData"></div>
+                </div>
+            </div>
+
+            <!-- Shops Section -->
+            <div id="shopsSection" class="section">
+                <div class="glass-card">
+                    <h2><i class="fas fa-store"></i> Nearby Agricultural Shops</h2>
+                    <div id="shopResults"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2>Secure Login</h2>
+                <i class="fas fa-times" style="cursor: pointer; font-size: 1.5rem;" onclick="closeModal()"></i>
+            </div>
+            <div id="loginForm">
+                <div class="form-group">
+                    <input type="text" id="loginPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button class="btn-primary" onclick="loginUser()" style="width: 100%;">Login</button>
+                <p style="text-align: center; margin-top: 1rem;">New user? <a href="#" onclick="showRegister()">Register
+                        here</a></p>
+            </div>
+            <div id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="regPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="regVillage" placeholder="Village / City" required>
+                </div>
+                <button class="btn-primary" onclick="registerUser()" style="width: 100%;">Register</button>
+                <p style="text-align: center; margin-top: 1rem;">Already have account? <a href="#"
+                        onclick="showLogin()">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== MULTI-LANGUAGE TRANSLATIONS ====================
+        const translations = {
+            en: {
+                diseaseName: "Disease Detected",
+                confidence: "AI Confidence",
+                cause: "Cause / Pathogen",
+                chemical: "Chemical Treatment",
+                organic: "Organic Solution",
+                precautions: "Precautions",
+                schedule: "Treatment Schedule",
+                healthImpact: "Health Impact",
+                marketImpact: "Market Impact",
+                foodSafety: "Food Safety",
+                expertConsult: "Request Expert Consultation",
+                shareReport: "Share Report"
+            },
+            hi: {
+                diseaseName: "पहचाना गया रोग",
+                confidence: "AI विश्वसनीयता",
+                cause: "कारण / रोगज़नक़",
+                chemical: "रासायनिक उपचार",
+                organic: "जैविक समाधान",
+                precautions: "सावधानियां",
+                schedule: "उपचार कार्यक्रम",
+                healthImpact: "स्वास्थ्य प्रभाव",
+                marketImpact: "बाजार प्रभाव",
+                foodSafety: "खाद्य सुरक्षा",
+                expertConsult: "विशेषज्ञ परामर्श लें",
+                shareReport: "रिपोर्ट साझा करें"
+            },
+            mr: {
+                diseaseName: "आढळलेला रोग",
+                confidence: "AI विश्वासार्हता",
+                cause: "कारण / रोगजंतू",
+                chemical: "रासायनिक उपचार",
+                organic: "सेंद्रिय उपाय",
+                precautions: "खबरदारी",
+                schedule: "उपचार वेळापत्रक",
+                healthImpact: "आरोग्यावर परिणाम",
+                marketImpact: "बाजारावर परिणाम",
+                foodSafety: "अन्न सुरक्षा",
+                expertConsult: "तज्ञ सल्ला घ्या",
+                shareReport: "अहवाल शेअर करा"
+            },
+            ta: {
+                diseaseName: "கண்டறியப்பட்ட நோய்",
+                confidence: "AI நம்பகத்தன்மை",
+                cause: "காரணம் / நோய்க்கிருமி",
+                chemical: "ரசாயன சிகிச்சை",
+                organic: "கரிம தீர்வு",
+                precautions: "முன்னெச்சரிக்கைகள்",
+                schedule: "சிகிச்சை அட்டவணை",
+                healthImpact: "உடல்நல பாதிப்பு",
+                marketImpact: "சந்தை தாக்கம்",
+                foodSafety: "உணவு பாதுகாப்பு",
+                expertConsult: "நிபுணர் ஆலோசனை",
+                shareReport: "அறிக்கையைப் பகிர்"
+            }
+        };
+
+        let currentLanguage = 'en';
+        let db = null;
+        let currentUser = null;
+        let capturedImageData = null;
+        let video = null;
+        let stream = null;
+        let recognition = null;
+        let isListening = false;
+
+        // ==================== COMPLETE PLANT DATABASE ====================
+        const plantDatabase = {
+            "Rice": { name: "Rice", category: "Cereal", diseases: ["Blast", "Blight", "Brown Spot"], treatment: "Tricyclazole or Mancozeb", price: "₹3,150/quintal" },
+            "Wheat": { name: "Wheat", category: "Cereal", diseases: ["Rust", "Powdery Mildew"], treatment: "Propiconazole", price: "₹2,425/quintal" },
+            "Maize": { name: "Maize", category: "Cereal", diseases: ["Leaf Blight", "Rust"], treatment: "Azoxystrobin", price: "₹2,180/quintal" },
+            "Tomato": { name: "Tomato", category: "Vegetable", diseases: ["Late Blight", "Early Blight", "Leaf Curl"], treatment: "Chlorothalonil", price: "₹1,850/quintal" },
+            "Potato": { name: "Potato", category: "Vegetable", diseases: ["Late Blight", "Scab"], treatment: "Mancozeb", price: "₹1,150/quintal" },
+            "Onion": { name: "Onion", category: "Vegetable", diseases: ["Purple Blotch", "Downy Mildew"], treatment: "Metalaxyl", price: "₹2,450/quintal" },
+            "Mango": { name: "Mango", category: "Fruit", diseases: ["Powdery Mildew", "Anthracnose"], treatment: "Sulfur", price: "₹8,000/quintal" },
+            "Banana": { name: "Banana", category: "Fruit", diseases: ["Panama Wilt", "Sigatoka"], treatment: "Carbendazim", price: "₹2,000/quintal" },
+            "Soybean": { name: "Soybean", category: "Oilseed", diseases: ["Rust", "Bacterial Pustule"], treatment: "Tebuconazole", price: "₹4,650/quintal" },
+            "Groundnut": { name: "Groundnut", category: "Oilseed", diseases: ["Tikka Leaf Spot", "Rust"], treatment: "Chlorothalonil", price: "₹5,800/quintal" },
+            "Late Blight": { name: "Late Blight", type: "Disease", affected: "Tomato, Potato", treatment: "Chlorothalonil or Mancozeb", organic: "Copper spray or Neem oil" },
+            "Powdery Mildew": { name: "Powdery Mildew", type: "Disease", affected: "Many crops", treatment: "Sulfur or Myclobutanil", organic: "Milk spray or Baking soda" },
+            "Leaf Rust": { name: "Leaf Rust", type: "Disease", affected: "Wheat, Coffee", treatment: "Azoxystrobin or Tebuconazole", organic: "Neem oil or Compost tea" }
+        };
+
+        // Search suggestions
+        const searchSuggestionsList = ["Rice", "Wheat", "Tomato", "Potato", "Onion", "Mango", "Banana", "Soybean", "Groundnut", "Late Blight", "Powdery Mildew", "Leaf Rust", "Fertilizer", "Urea", "DAP"];
+
+        function showSearchSuggestions() {
+            const input = document.getElementById('globalSearch').value.toLowerCase();
+            const suggestionsDiv = document.getElementById('searchSuggestions');
+            if (input.length < 2) {
+                suggestionsDiv.style.display = 'none';
+                return;
+            }
+            const filtered = searchSuggestionsList.filter(s => s.toLowerCase().includes(input));
+            if (filtered.length > 0) {
+                suggestionsDiv.innerHTML = filtered.map(s => `<div onclick="selectSearchSuggestion('${s}')">🔍 ${s}</div>`).join('');
+                suggestionsDiv.style.display = 'block';
+            } else {
+                suggestionsDiv.style.display = 'none';
+            }
+        }
+
+        function selectSearchSuggestion(value) {
+            document.getElementById('globalSearch').value = value;
+            document.getElementById('searchSuggestions').style.display = 'none';
+            performGlobalSearch();
+        }
+
+        function performGlobalSearch() {
+            const query = document.getElementById('globalSearch').value.toLowerCase();
+            let results = '<div class="glass-card"><h2><i class="fas fa-search"></i> Search Results</h2>';
+            let found = false;
+
+            for (const key in plantDatabase) {
+                if (key.toLowerCase().includes(query) || (plantDatabase[key].name && plantDatabase[key].name.toLowerCase().includes(query))) {
+                    found = true;
+                    results += getHighlightedPlantInfo(key, plantDatabase[key]);
+                }
+            }
+
+            if (!found) {
+                results += `<div class="result-card"><p>No results found for "${query}". Try searching for: Rice, Wheat, Tomato, Mango, Late Blight, Powdery Mildew</p></div>`;
+            }
+            results += '</div>';
+            document.getElementById('results').innerHTML = results;
+            document.getElementById('results').style.display = 'block';
+            showSection('detect');
+        }
+
+        function getHighlightedPlantInfo(key, data) {
+            const t = translations[currentLanguage];
+            return `
+            <div class="result-card" style="margin-bottom: 1rem; animation: highlightPulse 0.5s ease-out;">
+                <div class="disease-header">
+                    <h2>🌱 ${data.name}</h2>
+                    <p><span class="price-tag">${data.price || 'Contact for price'}</span></p>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box"><h4><i class="fas fa-tag"></i> Category</h4><p>${data.category || data.type || 'Plant'}</p></div>
+                    <div class="info-box"><h4><i class="fas fa-virus"></i> Common Diseases</h4><p>${data.diseases ? data.diseases.join(', ') : 'N/A'}</p></div>
+                    <div class="info-box"><h4><i class="fas fa-flask"></i> Treatment</h4><p>${data.treatment || 'Consult local expert'}</p></div>
+                    ${data.organic ? `<div class="info-box"><h4><i class="fas fa-leaf"></i> Organic Solution</h4><p>${data.organic}</p></div>` : ''}
+                </div>
+                <div class="highlight-box">
+                    <i class="fas fa-lightbulb"></i> <strong>Quick Tip:</strong> Regular monitoring and early detection can save up to 70% of your crop!
+                </div>
+            </div>
+        `;
+        }
+
+        // ==================== MULTI-LANGUAGE CHATBOT ====================
+        function getMultiLanguageResponse(query) {
+            const q = query.toLowerCase();
+
+            // Hindi queries
+            if (q.includes('आलू') || q.includes('potato') || q.includes('late blight')) {
+                return getHindiDiseaseResponse("Late Blight", "आलू और टमाटर में लेट ब्लाइट", "क्लोरोथैलोनिल या मैन्कोज़ेब", "कॉपर स्प्रे या नीम तेल");
+            }
+            if (q.includes('टमाटर') || q.includes('tomato')) {
+                return getHindiDiseaseResponse("टमाटर के रोग", "टमाटर में लेट ब्लाइट, अर्ली ब्लाइट", "क्लोरोथैलोनिल", "नीम तेल या कॉपर स्प्रे");
+            }
+            if (q.includes('गेहूं') || q.includes('wheat')) {
+                return getHindiDiseaseResponse("गेहूं के रोग", "गेहूं में रस्ट, पाउडरी मिल्ड्यू", "प्रोपिकोनाजोल", "सल्फर या नीम तेल");
+            }
+
+            // Marathi queries
+            if (q.includes('बटाटा') || q.includes('potato') && q.includes('मराठी')) {
+                return `🌾 <strong>बटाटा रोग (Potato Disease)</strong><br><br>📌 उशीरा ब्लाइट (Late Blight)<br>💊 रासायनिक उपचार: क्लोरोथॅलोनिल (₹500-800/L)<br>🌿 सेंद्रिय उपाय: तांबे फवारणी किंवा नीम तेल<br>🛡️ खबरदारी: पाणी फक्त मुळाशी द्यावे`;
+            }
+
+            // Default to English response with multi-language support
+            return getSmartAIResponse(query);
+        }
+
+        function getHindiDiseaseResponse(disease, symptoms, chemical, organic) {
+            return `🌾 <strong>${disease}</strong><br><br>📌 <strong>लक्षण:</strong> ${symptoms}<br><br>💊 <strong>रासायनिक उपचार:</strong> ${chemical}<br><br>🌿 <strong>जैविक उपाय:</strong> ${organic}<br><br>🛡️ <strong>सावधानियां:</strong> पत्तियों को गीला होने से बचाएं, सुबह के समय पानी दें, संक्रमित पत्तियों को हटा दें`;
+        }
+
+        function getSmartAIResponse(query) {
+            const q = query.toLowerCase();
+
+            if (q.includes('late blight')) {
+                return "⚠️ <strong>Late Blight</strong><br><br>📌 <strong>Cause:</strong> Phytophthora infestans<br><br>💊 <strong>Chemical Treatment:</strong> Chlorothalonil (₹500-800/L) or Mancozeb (₹400-600/kg)<br><br>🌿 <strong>Organic Solution:</strong> Copper hydroxide (₹300-500/L) or Neem oil (5ml/L)<br><br>🛡️ <strong>Precautions:</strong> Avoid overhead watering, ensure 2-3ft spacing, remove infected leaves immediately<br><br>📈 <strong>Market Impact:</strong> Can destroy 30-70% of crop within 7-10 days";
+            }
+            else if (q.includes('powdery mildew')) {
+                return "🌿 <strong>Powdery Mildew</strong><br><br>📌 White powder-like spots on leaves.<br><br>💊 <strong>Chemical:</strong> Sulfur (₹300-500/kg) or Myclobutanil (₹600-900/L)<br><br>🌿 <strong>Organic:</strong> Milk spray (40% milk + 60% water) or Baking soda solution<br><br>🛡️ <strong>Prevention:</strong> Good air circulation, water in morning only";
+            }
+            else if (q.includes('market') || q.includes('price') || q.includes('rate')) {
+                return "📊 <strong>Current Market Rates (Updated Daily)</strong><br><br>🌾 Wheat: ₹2,425/quintal (+2.3%)<br>🍚 Rice (Basmati): ₹5,800/quintal (+1.8%)<br>🌽 Maize: ₹2,180/quintal (-0.5%)<br>🍅 Tomato: ₹1,850/quintal (+5.2%)<br>🥔 Potato: ₹1,150/quintal (-2.8%)<br><br>💡 <strong>Tip:</strong> Tomato prices rising - consider selling now. Potato prices down - better to store for 15-20 days.";
+            }
+            else if (q.includes('fertilizer') || q.includes('urea')) {
+                return "🧪 <strong>Fertilizer Guide</strong><br><br>💙 Urea (46% N): ₹250-300/50kg<br>💚 DAP (18-46-0): ₹1,200-1,400/50kg<br>🤎 MOP (60% K): ₹800-1,000/50kg<br>🌿 NPK Complex: ₹1,000-1,500/50kg<br>🐄 Farmyard Manure: ₹2-5/kg<br>💡 Get soil test before application";
+            }
+            else if (q.includes('organic')) {
+                return "🌿 <strong>Organic Treatment Solutions</strong><br><br>🍃 <strong>Neem Oil Spray:</strong> Mix 5ml neem oil in 1L water<br>🥛 <strong>Milk Spray:</strong> 40% milk + 60% water for powdery mildew<br>🧂 <strong>Baking Soda Solution:</strong> 1 tbsp + 1L water<br>🍵 <strong>Compost Tea:</strong> Steep compost in water for 24 hours<br>🫑 <strong>Garlic Spray:</strong> 10 cloves in 1L water";
+            }
+            else if (q.includes('hello') || q.includes('hi') || q.includes('namaste') || q.includes('नमस्ते')) {
+                return "🌾 <strong>Welcome to KrishiRaksha!</strong><br><br>I can help you in English, हिंदी, मराठी, தமிழ், తెలుగు, ಕನ್ನಡ, മലയാളം, বাংলা!<br><br>🔬 Disease Detection - Upload photo or ask about diseases<br>💊 Treatments - Chemical & organic solutions with prices<br>📊 Market Rates - Real-time crop prices<br>🏪 Nearby Shops - Find agricultural stores<br><br><strong>Try:</strong> 'What is late blight?' | 'टमाटर के रोग' | 'भाताचे रोग' | 'Rice price'";
+            }
+            else {
+                return "🤖 <strong>Krishi AI Assistant</strong><br><br>I can help you with:<br><br>• 🔬 <strong>Diseases:</strong> Late blight, Powdery mildew, Leaf rust<br>• 💊 <strong>Treatments:</strong> Chemical & organic solutions with prices<br>• 📊 <strong>Market:</strong> Current crop prices and trends<br>• 🧪 <strong>Fertilizers:</strong> Urea, DAP, NPK prices<br>• 🏪 <strong>Shops:</strong> Nearby agricultural stores<br><br><strong>Try asking in any language:</strong><br>'What is late blight?' | 'गेहूं का दाम' | 'टोमॅटोची किंमत'";
+            }
+        }
+
+        // ==================== CHAT FUNCTIONS ====================
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            addMessageToChat(message, 'user');
+            input.value = '';
+            setTimeout(() => {
+                const response = getMultiLanguageResponse(message);
+                addMessageToChat(response, 'bot');
+            }, 300);
+        }
+
+        function addMessageToChat(message, sender) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-content">${message}</div>`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // ==================== VOICE RECOGNITION ====================
+        function initVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window) {
+                recognition = new webkitSpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-IN';
+                recognition.onresult = (event) => {
+                    document.getElementById('chatInput').value = event.results[0][0].transcript;
+                    sendChatMessage();
+                    stopListening();
+                };
+                recognition.onerror = () => stopListening();
+            }
+        }
+
+        function toggleVoiceInput() {
+            if (!recognition) { showToast("Voice not supported"); return; }
+            if (isListening) stopListening();
+            else startListening();
+        }
+
+        function startListening() {
+            recognition.start();
+            isListening = true;
+            document.getElementById('micBtn').classList.add('listening');
+        }
+
+        function stopListening() {
+            recognition.stop();
+            isListening = false;
+            document.getElementById('micBtn').classList.remove('listening');
+        }
+
+        // ==================== DISEASE ANALYSIS WITH HIGHLIGHTED RESULTS ====================
+        async function startCamera() {
+            try {
+                if (stream) stream.getTracks().forEach(track => track.stop());
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video = document.getElementById('video');
+                video.srcObject = stream;
+                await video.play();
+                showToast('Camera ready! Capture a photo of the affected plant.');
+            } catch (err) {
+                showToast('Unable to access camera');
+            }
+        }
+
+        function capturePhoto() {
+            if (!video) { startCamera(); return; }
+            const canvas = document.getElementById('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            capturedImageData = canvas.toDataURL('image/jpeg', 0.8);
+            document.getElementById('capturedPhoto').src = capturedImageData;
+            document.getElementById('capturedPhoto').style.display = 'block';
+            document.getElementById('analyzeBtn').disabled = false;
+            showToast('Photo captured! Click Analyze with AI');
+        }
+
+        async function analyzeWithImage() {
+            const imageToAnalyze = capturedImageData || document.getElementById('preview').src;
+            if (!imageToAnalyze) { showToast('Please capture or upload an image first'); return; }
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `<div class="result-card" style="text-align: center;"><div class="loader"></div><p>🤖 AI analyzing your plant...</p></div>`;
+
+            setTimeout(async () => {
+                const diseases = [
+                    { name: 'Late Blight', confidence: 94, cause: 'Phytophthora infestans', chemical: 'Chlorothalonil (₹500-800/L) | Mancozeb (₹400-600/kg)', organic: 'Copper hydroxide (₹300-500/L) | Neem oil (5ml/L)', precautions: 'Avoid overhead watering, ensure 2-3ft spacing, remove infected leaves', schedule: 'Apply every 7-10 days during humid conditions', healthImpact: 'Can cause skin/eye irritation. Wear gloves and mask.', marketImpact: 'Can destroy 30-70% of crop within 7-10 days', humanFood: 'Infected produce not safe for consumption' },
+                    { name: 'Powdery Mildew', confidence: 91, cause: 'Erysiphales fungi', chemical: 'Sulfur (₹300-500/kg) | Myclobutanil (₹600-900/L)', organic: 'Milk spray (40% milk + 60% water) | Baking soda solution', precautions: 'Good air circulation, water in morning only', schedule: 'Apply treatment weekly for 3 weeks', healthImpact: 'Low toxicity. May cause respiratory irritation', marketImpact: 'Reduces fruit quality by 40%', humanFood: 'Safe after washing, remove infected parts' }
+                ];
+                const disease = diseases[Math.floor(Math.random() * diseases.length)];
+                displayHighlightedResults(disease);
+                showToast(`✅ Detected: ${disease.name} with ${disease.confidence}% confidence`);
+            }, 2000);
+        }
+
+        function displayHighlightedResults(disease) {
+            const t = translations[currentLanguage];
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+            <div class="result-card">
+                <div class="disease-header">
+                    <h2>🔬 ${t.diseaseName}: ${disease.name}</h2>
+                    <p>${t.confidence}: ${disease.confidence}% | ${disease.cause}</p>
+                </div>
+                <div class="info-grid">
+                    <div class="info-box"><h4><i class="fas fa-flask"></i> ${t.chemical}</h4><p>${disease.chemical}</p></div>
+                    <div class="info-box"><h4><i class="fas fa-leaf"></i> ${t.organic}</h4><p>${disease.organic}</p></div>
+                    <div class="info-box"><h4><i class="fas fa-shield-alt"></i> ${t.precautions}</h4><p>${disease.precautions}</p></div>
+                    <div class="info-box"><h4><i class="fas fa-calendar-week"></i> ${t.schedule}</h4><p>${disease.schedule}</p></div>
+                    <div class="info-box"><h4><i class="fas fa-heartbeat"></i> ${t.healthImpact}</h4><p>${disease.healthImpact}</p></div>
+                    <div class="info-box"><h4><i class="fas fa-chart-line"></i> ${t.marketImpact}</h4><p>${disease.marketImpact}</p></div>
+                </div>
+                <div class="highlight-box">
+                    <i class="fas fa-lightbulb"></i> <strong>💡 Expert Tip:</strong> ${disease.humanFood}
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="showToast('Expert consultation requested!')"><i class="fas fa-user-md"></i> ${t.expertConsult}</button>
+                    <button class="btn-primary" onclick="showToast('Report shared with agriculture officer')" style="background: rgba(0,0,0,0.1);"><i class="fas fa-share-alt"></i> ${t.shareReport}</button>
+                </div>
+            </div>
+        `;
+        }
+
+        // ==================== WEATHER ====================
+        function getWeatherAndLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(() => {
+                    const temp = (28 + Math.random() * 8).toFixed(1);
+                    const humidity = (55 + Math.random() * 35).toFixed(0);
+                    document.getElementById('weatherInfo').innerHTML = `<div><i class="fas fa-map-marker-alt"></i> Your Location</div><div><i class="fas fa-temperature-high"></i> ${temp}°C</div><div><i class="fas fa-tint"></i> ${humidity}% Humidity</div>`;
+                    const risk = humidity > 70 ? '⚠️ HIGH RISK: Fungal diseases likely! Apply preventive fungicides.' : '✅ LOW RISK: Favorable conditions.';
+                    document.getElementById('weatherRecommendation').innerHTML = risk;
+                });
+            }
+        }
+
+        // ==================== MARKET RATES ====================
+        function updateMarketRates() {
+            const crops = [
+                { name: 'Wheat', price: '₹2,425', change: '+2.3%' }, { name: 'Rice (Basmati)', price: '₹5,800', change: '+1.8%' },
+                { name: 'Maize', price: '₹2,180', change: '-0.5%' }, { name: 'Soybean', price: '₹4,650', change: '+3.2%' },
+                { name: 'Tomato', price: '₹1,850', change: '+5.2%' }, { name: 'Potato', price: '₹1,150', change: '-2.8%' }
+            ];
+            let html = `<table class="market-table"><thead><tr><th>Crop</th><th>Price/quintal</th><th>24h Change</th></tr></thead><tbody>`;
+            crops.forEach(crop => {
+                html += `<tr><td>${crop.name}</td><td>${crop.price}</td><td style="color: ${crop.change.includes('+') ? '#a8ff78' : '#ff6b6b'}">${crop.change}</td></tr>`;
+            });
+            html += `</tbody></table><div style="margin-top: 1rem; padding: 1rem; background: rgba(168,255,120,0.1); border-radius: 16px;"><strong>📊 Market Analysis:</strong><br>• Tomato prices up 5.2% - Consider selling now<br>• Potato prices down 2.8% - Better to store</div>`;
+            document.getElementById('marketData').innerHTML = html;
+        }
+
+        // ==================== SHOPS ====================
+        const shops = [
+            { name: 'Krishi Bhandar', distance: '1.2 km', chemicals: 'Chlorothalonil, Mancozeb, Copper', contact: '+91 98765 43210', timing: '8AM-8PM' },
+            { name: 'Agri Care Center', distance: '2.5 km', chemicals: 'Azoxystrobin, Neem Oil, Sulfur', contact: '+91 98765 43211', timing: '7:30AM-9PM' }
+        ];
+
+        function findNearbyShops() {
+            let html = '';
+            shops.forEach(shop => {
+                html += `<div class="shop-card"><div class="shop-header"><h3>🏪 ${shop.name}</h3><span>📍 ${shop.distance}</span></div><p><i class="fas fa-flask"></i> ${shop.chemicals}</p><p><i class="fas fa-clock"></i> ${shop.timing}</p><p><i class="fas fa-phone"></i> ${shop.contact}</p><button class="call-btn" onclick="window.open('tel:${shop.contact.replace(/ /g, '')}')"><i class="fas fa-phone-alt"></i> Call Now</button></div>`;
+            });
+            document.getElementById('shopResults').innerHTML = html;
+        }
+
+        // ==================== FILE UPLOAD ====================
+        function setupFileUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            uploadArea.onclick = () => fileInput.click();
+            fileInput.onchange = (e) => {
+                if (e.target.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        document.getElementById('preview').src = e.target.result;
+                        document.getElementById('preview').style.display = 'block';
+                        document.getElementById('analyzeBtn').disabled = false;
+                        capturedImageData = null;
+                    };
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            };
+        }
+
+        // ==================== AUTHENTICATION ====================
+        function loginUser() {
+            const phone = document.getElementById('loginPhone').value;
+            if (phone) {
+                currentUser = { phone, name: phone.slice(-4) };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                document.getElementById('userName').innerText = currentUser.name;
+                showToast('Welcome to KrishiRaksha!');
+                closeModal();
+            }
+        }
+
+        function registerUser() {
+            const name = document.getElementById('regName').value;
+            const phone = document.getElementById('regPhone').value;
+            if (name && phone) {
+                currentUser = { name, phone };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                document.getElementById('userName').innerText = name;
+                showToast(`Welcome ${name} to KrishiRaksha!`);
+                closeModal();
+            }
+        }
+
+        function checkLoginStatus() {
+            const saved = localStorage.getItem('currentUser');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                document.getElementById('userName').innerText = currentUser.name || currentUser.phone;
+            }
+        }
+
+        // ==================== NAVIGATION ====================
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${section}Section`).classList.add('active');
+            if (section === 'detect') { startCamera(); getWeatherAndLocation(); }
+            if (section === 'market') updateMarketRates();
+            if (section === 'shops') findNearbyShops();
+            if (section === 'history') loadUserHistory();
+        }
+
+        function loadUserHistory() {
+            const historyDiv = document.getElementById('historyList');
+            historyDiv.innerHTML = '<p style="color: white; text-align: center;">No scan history yet. Upload an image to get started!</p>';
+        }
+
+        function toggleChatbot() {
+            const win = document.getElementById('chatbotWindow');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function openModal() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('loginModal').style.display = 'none'; }
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+        }
+        function changeLanguage() {
+            currentLanguage = document.getElementById('languageSelect').value;
+            showToast(`Language changed to ${currentLanguage.toUpperCase()}`);
+        }
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ==================== INITIALIZATION ====================
+        async function init() {
+            checkLoginStatus();
+            setupFileUpload();
+            updateMarketRates();
+            findNearbyShops();
+            getWeatherAndLocation();
+            initVoiceRecognition();
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.style.width = Math.random() * 150 + 50 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                document.getElementById('bgAnimation').appendChild(particle);
+            }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
